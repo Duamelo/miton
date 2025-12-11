@@ -106,9 +106,9 @@ const RecentFileTable: React.FC<FileTableProps> = ({
               />
             </th>
             <th className="w-12 "></th>
-            <th className="text-left p-3 font-medium">Nom</th>
-            <th className="text-left p-3 font-medium">Modification le</th>
-            <th className="text-left p-3 font-medium">Qui peut accéder</th>
+            <th className="text-left p-3 font-medium">Name</th>
+            <th className="text-left p-3 font-medium">Modified on</th>
+            <th className="text-left p-3 font-medium">Who can access</th>
             <th className="text-end p-3 font-medium rounded-tr-[10px]">
               Actions
             </th>
@@ -193,7 +193,7 @@ const RecentFileTable: React.FC<FileTableProps> = ({
                         className="flex items-center gap-2 hover:bg-secondary-foreground cursor-pointer"
                       >
                         <Eye size={16} />
-                        <span>Prévisualiser</span>
+                        <span>Preview</span>
                       </DropdownMenuItem>
                       ) : (<></>)}
                       <DropdownMenuItem
@@ -201,7 +201,7 @@ const RecentFileTable: React.FC<FileTableProps> = ({
                         className="flex items-center gap-2 hover:bg-secondary-foreground cursor-pointer"
                       >
                         <ExternalLink size={16} />
-                        <span>Ouvrir</span>
+                        <span>Open</span>
                       </DropdownMenuItem>
 
                       <DropdownMenuItem
@@ -209,7 +209,7 @@ const RecentFileTable: React.FC<FileTableProps> = ({
                         className="flex items-center gap-2 hover:bg-secondary-foreground cursor-pointer"
                       >
                         <Share2 size={16} />
-                        <span>Partager</span>
+                        <span>Share</span>
                       </DropdownMenuItem>
 
                       <DropdownMenuItem
@@ -217,7 +217,7 @@ const RecentFileTable: React.FC<FileTableProps> = ({
                         className="flex items-center gap-2 hover:bg-secondary-foreground cursor-pointer text-red-500"
                       >
                         <Shredder size={16} />
-                        <span>Supprimer</span>
+                        <span>Delete</span>
                       </DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>

@@ -13,8 +13,10 @@ module.exports = {
     };
     return config;
   },
-  // Permet d’utiliser les web components sans erreur SSR
+  // Permet d'utiliser les web components sans erreur SSR
   experimental: {
     externalDir: true,
   },
+  // Enable standalone output for Docker
+  output: 'standalone',
 };

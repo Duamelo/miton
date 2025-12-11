@@ -6,8 +6,8 @@ import { useOnClickOutside } from "@/lib/hooks";
 import { useRef } from "react";
 
 const links = [
-  { name: "Accueil", href: "/dashboard", icon: <Home size={20} /> },
-  { name: "Dossiers", href: "/dashboard/dossiers", icon: <Folder size={20} /> },
+  { name: "Home", href: "/dashboard", icon: <Home size={20} /> },
+  { name: "Folders", href: "/dashboard/dossiers", icon: <Folder size={20} /> },
 ];
 
 const SideBar = () => {
@@ -28,7 +28,7 @@ const SideBar = () => {
       <button 
         onClick={toggleDropdown}
         className="fixed left-4 top-30 z-50 bg-secondary text-primary p-2 rounded-full shadow-lg hover:bg-secondary-foreground hover:text-secondary transition-colors duration-200"
-        aria-label="Ouvrir le menu"
+        aria-label="Open menu"
         aria-expanded={isDropdownOpen}
         aria-controls="sidebar-dropdown"
       >

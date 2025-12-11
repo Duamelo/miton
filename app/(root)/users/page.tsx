@@ -152,23 +152,20 @@ export default function UsersPage() {
   // Soumettre le formulaire d'ajout
   const handleAddSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    console.log('Nouvel utilisateur à ajouter:', formData);
-    // Logique pour ajouter l'utilisateur
+    // Add new user
     setAddModalOpen(false);
   };
 
   // Soumettre le formulaire d'édition
   const handleEditSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    console.log('Utilisateur à modifier:', currentUser?.id, formData);
-    // Logique pour modifier l'utilisateur
+    // Edit user
     setEditModalOpen(false);
   };
 
   // Confirmer la suppression
   const handleDeleteConfirm = () => {
-    console.log('Utilisateur à supprimer:', currentUser?.id);
-    // Logique pour supprimer l'utilisateur
+    // Delete user
     setDeleteModalOpen(false);
   };
 
@@ -188,14 +185,14 @@ export default function UsersPage() {
   return (
     <div className="p-6 max-w-full">
       <div className="flex justify-between items-center mb-6">
-        <h1 className="text-2xl font-semibold text-secondary">Gestion des utilisateurs</h1>
+        <h1 className="text-2xl font-semibold text-secondary">User Management</h1>
         <button 
           className="bg-secondary text-primary px-4 py-2 rounded-md flex items-center gap-2 hover:bg-secondary-foreground hover:text-secondary transition-colors"
-          aria-label="Ajouter un nouveau membre"
+          aria-label="Add a new member"
           onClick={handleAddClick}
         >
           <Plus size={18} />
-          AJOUTER UN NOUVEAU MEMBRE
+          ADD A NEW MEMBER
         </button>
       </div>
 
@@ -211,7 +208,7 @@ export default function UsersPage() {
                   checked={selectedUsers.length === displayedUsers.length && displayedUsers.length > 0}
                 />
               </th>
-              <th className="text-left p-3 font-medium">Nom</th>
+              <th className="text-left p-3 font-medium">Name</th>
               <th className="text-left p-3 font-medium">
                 <div className="flex items-center gap-1">
                   Status
@@ -220,12 +217,12 @@ export default function UsersPage() {
               </th>
               <th className="text-left p-3 font-medium">
                 <div className="flex items-center gap-1">
-                  Rôle
+                  Role
                   <Info size={14} className="text-secondary/50" />
                 </div>
               </th>
               <th className="text-left p-3 font-medium">Email address</th>
-              <th className="text-left p-3 font-medium">Numéro</th>
+              <th className="text-left p-3 font-medium">Number</th>
               <th className="text-end p-3 font-medium rounded-tr-[10px]">Actions</th>
             </tr>
           </thead>
@@ -274,14 +271,14 @@ export default function UsersPage() {
                   <div className="flex items-center justify-end gap-4">
                     <button 
                       className="text-secondary hover:text-secondary-foreground" 
-                      aria-label="Modifier l'utilisateur"
+                      aria-label="Edit user"
                       onClick={() => handleEditClick(user)}
                     >
                       <Edit size={18} />
                     </button>
                     <button 
                       className="text-secondary hover:text-secondary-foreground" 
-                      aria-label="Supprimer l'utilisateur"
+                      aria-label="Delete user"
                       onClick={() => handleDeleteClick(user)}
                     >
                       <Trash2 size={18} />
@@ -299,8 +296,8 @@ export default function UsersPage() {
             totalPages={totalPages}
             onPageChange={handlePageChange}
             className="mt-4"
-            prevLabel="Précédent"
-            nextLabel="Suivant"
+            prevLabel="Previous"
+            nextLabel="Next"
           />
         )}
       </div>
@@ -321,9 +318,9 @@ export default function UsersPage() {
               <div className="p-8 flex flex-col h-full">
                 {/* En-tête */}
                 <div className="mb-6">
-                  <h2 className="text-3xl font-bold text-secondary">Ajouter un membre</h2>
+                  <h2 className="text-3xl font-bold text-secondary">Add a member</h2>
                   <p className="text-secondary-foreground mt-2">
-                    Ajouter directement les membres à votre équipe pour une meilleure collaboration.
+                    Add members directly to your team for better collaboration.
                   </p>
                 </div>
                 
@@ -331,12 +328,12 @@ export default function UsersPage() {
                   <div className="grid grid-cols-2 gap-4">
                     {/* Nom */}
                     <div>
-                      <label htmlFor="add-name" className="block text-sm font-medium mb-2">Nom</label>
+                      <label htmlFor="add-name" className="block text-sm font-medium mb-2">Name</label>
                       <input
                         id="add-name"
                         name="name"
                         type="text"
-                        placeholder="Nom"
+                        placeholder="Name"
                         value={formData.name}
                         onChange={handleInputChange}
                         className="w-full p-3 border border-secondary-foreground/30 rounded-md bg-primary"
@@ -346,12 +343,12 @@ export default function UsersPage() {
                     
                     {/* Prénom */}
                     <div>
-                      <label htmlFor="add-username" className="block text-sm font-medium mb-2">Prénoms</label>
+                      <label htmlFor="add-username" className="block text-sm font-medium mb-2">First names</label>
                       <input
                         id="add-username"
                         name="username"
                         type="text"
-                        placeholder="prénoms"
+                        placeholder="first names"
                         value={formData.username.replace('@', '')}
                         onChange={(e) => handleInputChange({
                           ...e,
@@ -403,7 +400,7 @@ export default function UsersPage() {
                   
                   {/* Rôle */}
                   <div>
-                    <label htmlFor="add-role" className="block text-sm font-medium mb-2">Rôle</label>
+                    <label htmlFor="add-role" className="block text-sm font-medium mb-2">Role</label>
                     <input
                       id="add-role"
                       name="role"
@@ -423,13 +420,13 @@ export default function UsersPage() {
                       onClick={() => setAddModalOpen(false)}
                       className="px-6 py-3 border border-secondary-foreground/30 rounded-md"
                     >
-                      Retour
+                      Back
                     </button>
                     <button
                       type="submit"
                       className="px-8 py-3 bg-secondary text-primary rounded-md font-medium"
                     >
-                      Valider
+                      Validate
                     </button>
                   </div>
                 </form>
@@ -465,9 +462,9 @@ export default function UsersPage() {
               <div className="p-8 flex flex-col h-full">
                 {/* En-tête */}
                 <div className="mb-6">
-                  <h2 className="text-3xl font-bold text-secondary">Modifier un membre</h2>
+                  <h2 className="text-3xl font-bold text-secondary">Edit a member</h2>
                   <p className="text-secondary-foreground mt-2">
-                    Modifiez les informations du membre de votre équipe.
+                    Edit the information of your team member.
                   </p>
                 </div>
                 
@@ -475,12 +472,12 @@ export default function UsersPage() {
                   <div className="grid grid-cols-2 gap-4">
                     {/* Nom */}
                     <div>
-                      <label htmlFor="edit-name" className="block text-sm font-medium mb-2">Nom</label>
+                      <label htmlFor="edit-name" className="block text-sm font-medium mb-2">Name</label>
                       <input
                         id="edit-name"
                         name="name"
                         type="text"
-                        placeholder="Nom"
+                        placeholder="Name"
                         value={formData.name}
                         onChange={handleInputChange}
                         className="w-full p-3 border border-secondary-foreground/30 rounded-md bg-primary"
@@ -490,12 +487,12 @@ export default function UsersPage() {
                     
                     {/* Prénom */}
                     <div>
-                      <label htmlFor="edit-username" className="block text-sm font-medium mb-2">Prénoms</label>
+                      <label htmlFor="edit-username" className="block text-sm font-medium mb-2">First names</label>
                       <input
                         id="edit-username"
                         name="username"
                         type="text"
-                        placeholder="prénoms"
+                        placeholder="first names"
                         value={formData.username.replace('@', '')}
                         onChange={(e) => handleInputChange({
                           ...e,
@@ -547,7 +544,7 @@ export default function UsersPage() {
                   
                   {/* Rôle */}
                   <div>
-                    <label htmlFor="edit-role" className="block text-sm font-medium mb-2">Rôle</label>
+                    <label htmlFor="edit-role" className="block text-sm font-medium mb-2">Role</label>
                     <input
                       id="edit-role"
                       name="role"
@@ -562,7 +559,7 @@ export default function UsersPage() {
                   
                   {/* Statut */}
                   <div>
-                    <label htmlFor="edit-status" className="block text-sm font-medium mb-2">Statut</label>
+                    <label htmlFor="edit-status" className="block text-sm font-medium mb-2">Status</label>
                     <select
                       id="edit-status"
                       name="status"
@@ -570,8 +567,8 @@ export default function UsersPage() {
                       onChange={handleInputChange}
                       className="w-full p-3 border border-secondary-foreground/30 rounded-md bg-primary"
                     >
-                      <option value="Active">Actif</option>
-                      <option value="Inactive">Inactif</option>
+                      <option value="Active">Active</option>
+                      <option value="Inactive">Inactive</option>
                     </select>
                   </div>
                   
@@ -582,13 +579,13 @@ export default function UsersPage() {
                       onClick={() => setEditModalOpen(false)}
                       className="px-6 py-3 border border-secondary-foreground/30 rounded-md"
                     >
-                      Retour
+                      Back
                     </button>
                     <button
                       type="submit"
                       className="px-8 py-3 bg-secondary text-primary rounded-md font-medium"
                     >
-                      Enregistrer
+                      Save
                     </button>
                   </div>
                 </form>
@@ -613,20 +610,20 @@ export default function UsersPage() {
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
           <div className="bg-primary p-6 rounded-lg shadow-xl w-full max-w-md">
             <div className="flex justify-between items-center mb-4">
-              <h2 className="text-xl font-semibold">Confirmer la suppression</h2>
+              <h2 className="text-xl font-semibold">Confirm deletion</h2>
               <button onClick={() => setDeleteModalOpen(false)} className="text-secondary hover:text-secondary-foreground">
                 <X size={24} />
               </button>
             </div>
             
             <div className="mb-6">
-              <p>Êtes-vous sûr de vouloir supprimer l&apos;utilisateur suivant ?</p>
+              <p>Are you sure you want to delete the following user?</p>
               <div className="mt-4 p-4 border border-secondary-foreground/30 rounded-md">
                 <div className="flex items-center">
                   <Image
                     className="h-12 w-12 rounded-full mr-3"
                     src={currentUser.avatar}
-                    alt={`Avatar de ${currentUser.name}`}
+                    alt={`${currentUser.name}'s avatar`}
                     width={48}
                     height={48}
                   />
@@ -636,7 +633,7 @@ export default function UsersPage() {
                   </div>
                 </div>
               </div>
-              <p className="mt-4 text-red-500 text-sm">Cette action est irréversible.</p>
+              <p className="mt-4 text-red-500 text-sm">This action is irreversible.</p>
             </div>
             
             <div className="flex justify-end">
@@ -645,13 +642,13 @@ export default function UsersPage() {
                 onClick={() => setDeleteModalOpen(false)}
                 className="px-4 py-2 border border-secondary-foreground rounded-md mr-2"
               >
-                Annuler
+                Cancel
               </button>
               <button
                 onClick={handleDeleteConfirm}
                 className="px-4 py-2 bg-red-600 text-white rounded-md"
               >
-                Supprimer
+                Delete
               </button>
             </div>
           </div>

@@ -26,7 +26,7 @@ const FileManager: React.FC<FileManagerProps> = ({
         ) : pathname === "/dashboard/dossiers" ? (
           <Dossiers />
         ) : (
-          <div>Sélectionnez un dossier</div>
+          <div>Select a folder</div>
         )}
       </div>
     </div>

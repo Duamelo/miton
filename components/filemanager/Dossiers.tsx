@@ -19,7 +19,7 @@ interface FileItem {
 const files: FileItem[] = [
   {
     id: "1",
-    name: "Document de cadrage",
+    name: "Scoping document",
     type: "pdf",
     modified: "12/04/2025 14:35",
     sharedWith: [
@@ -32,7 +32,7 @@ const files: FileItem[] = [
   },
   {
     id: "2",
-    name: "Document de cadrage",
+    name: "Scoping document",
     type: "doc",
     modified: "12/04/2025 14:35",
     sharedWith: [{ id: "user1", avatar: "/avatar.png" }],
@@ -51,7 +51,7 @@ const files: FileItem[] = [
   },
   {
     id: "4",
-    name: "Dossier Test",
+    name: "Test Folder",
     type: "folder",
     modified: "12/04/2025 14:35",
     sharedWith: [
@@ -62,7 +62,7 @@ const files: FileItem[] = [
   },
   {
     id: "5",
-    name: "Dossier Test",
+    name: "Test Folder",
     type: "folder",
     modified: "12/04/2025 14:35",
     sharedWith: [
@@ -73,7 +73,7 @@ const files: FileItem[] = [
   },
   {
     id: "6",
-    name: "Dossier Test",
+    name: "Test Folder",
     type: "folder",
     modified: "12/04/2025 14:35",
     sharedWith: [
@@ -84,7 +84,7 @@ const files: FileItem[] = [
   },
   {
     id: "7",
-    name: "Document de cadrage",
+    name: "Scoping document",
     type: "pdf",
     modified: "12/04/2025 14:35",
     sharedWith: [
@@ -97,7 +97,7 @@ const files: FileItem[] = [
   },
   {
     id: "8",
-    name: "Document de cadrage",
+    name: "Scoping document",
     type: "doc",
     modified: "12/04/2025 14:35",
     sharedWith: [{ id: "user1", avatar: "/avatar.png" }],
@@ -119,12 +119,14 @@ const Dossiers = () => {
     setCurrentPage(page);
   };
 
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const handleSelectFiles = (selectedIds: string[]) => {
-    console.log("Files selected:", selectedIds);
+    // Handle file selection
   };
 
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const handleToggleStar = (id: string) => {
-    console.log("Toggle star for:", id);
+    // Handle star toggle
   };
 
   return (
@@ -132,7 +134,7 @@ const Dossiers = () => {
       <div className="w-full flex flex-col">
         <div className="flex w-full items-center space-x-2 mb-4">
           <Folder size={15} />
-          <h1>Dossiers</h1>
+          <h1>Folders</h1>
         </div>
         <div>
           <FileTable

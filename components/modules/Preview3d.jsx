@@ -5,7 +5,7 @@ import dynamic from "next/dynamic";
 import "@google/model-viewer";
 import { MessageSquare } from "lucide-react";
 
-// Chargement dynamique et uniquement côté client
+// Dynamic loading and client-side only
 const ModelViewer = dynamic(
   async () => {
     await import("@google/model-viewer");
@@ -24,28 +24,24 @@ const Preview3D = ({ modelFile }) => {
   const [error, setError] = useState(null);
   const [showSidebar, setShowSidebar] = useState(false);
 
-  // Utilisez useEffect pour détecter les changements de modelFile
+  // Use useEffect to detect modelFile changes
   useEffect(() => {
     if (modelFile && viewerRef.current) {
-      console.log("Fichier 3D reçu dans Preview3D:", modelFile.name);
       setLoading(true);
       setError(null);
 
       try {
         const url = URL.createObjectURL(modelFile);
-        console.log("URL créée pour le fichier 3D:", url);
         setSrc(url);
 
         const viewer = viewerRef.current;
 
         const onLoad = () => {
-          console.log("Modèle 3D chargé avec succès");
           setLoading(false);
         };
 
         const onError = (event) => {
-          console.error("Erreur de chargement du modèle 3D:", event);
-          setError("Impossible de charger le modèle 3D. Vérifiez le format du fichier.");
+          setError("Unable to load the 3D model. Please check the file format.");
           setLoading(false);
         };
 
@@ -57,14 +53,13 @@ const Preview3D = ({ modelFile }) => {
           viewer.removeEventListener("error", onError);
         };
       } catch (err) {
-        console.error("Erreur lors de la création de l'URL:", err);
-        setError("Erreur lors du traitement du fichier");
+        setError("Error processing file");
         setLoading(false);
       }
     }
   }, [modelFile]);
 
-  // Ajouter hotspots & commentaires
+  // Add hotspots & comments
   useEffect(() => {
     const viewer = viewerRef.current;
     if (!viewer) return;
@@ -77,12 +72,12 @@ const Preview3D = ({ modelFile }) => {
         ev.clientY
       );
       if (!hit) return;
-      const text = prompt("Ajouter un commentaire :");
+      const text = prompt("Add a comment:");
       if (!text) return;
 
       const id = `hotspot-${Date.now()}`;
       const { position, normal } = hit;
-      // Création du hotspot
+      // Create hotspot
       const btn = document.createElement("button");
       btn.className = "hotspot";
       btn.slot = id;
@@ -101,7 +96,7 @@ const Preview3D = ({ modelFile }) => {
         { id, comment: text, position, normal },
       ]);
       
-      // Ouvrir automatiquement la sidebar quand un commentaire est ajouté
+      // Automatically open sidebar when a comment is added
       setShowSidebar(true);
     };
 
@@ -109,7 +104,7 @@ const Preview3D = ({ modelFile }) => {
     return () => viewer.removeEventListener("contextmenu", onContextMenu);
   }, []);
 
-  // Calcul orbit pour recentrer la caméra
+  // Calculate orbit to recenter camera
   const computeCameraOrbit = (pos) => {
     const { x, y, z } = pos;
     const r = Math.sqrt(x * x + y * y + z * z);
@@ -118,7 +113,7 @@ const Preview3D = ({ modelFile }) => {
     return `${theta.toFixed(2)}deg ${phi.toFixed(2)}deg ${r.toFixed(2)}m`;
   };
 
-  // Supprimer un commentaire
+  // Delete a comment
   const deleteComment = (index) => {
     const toRemove = comments[index];
     const viewer = viewerRef.current;
@@ -136,14 +131,14 @@ const Preview3D = ({ modelFile }) => {
     }
   };
 
-  // Fonction pour basculer l'affichage de la sidebar
+  // Function to toggle sidebar display
   const toggleSidebar = () => {
     setShowSidebar(!showSidebar);
   };
 
   return (
     <div className="flex h-full relative">
-      {/* Zone 3D */}
+      {/* 3D Zone */}
       <main className={`p-4 ${showSidebar ? "w-[calc(100%-18rem)]" : "w-full"}`}>
         {/* <h2 className="text-xl mb-2">Visualisation 3D & Commentaires</h2> */}
 
@@ -155,7 +150,7 @@ const Preview3D = ({ modelFile }) => {
 
         {loading && (
           <div className="bg-blue-100 border border-blue-400 text-blue-700 px-4 py-3 rounded mb-4">
-            Chargement du modèle 3D en cours...
+            Loading 3D model...
           </div>
         )}
 
@@ -163,7 +158,7 @@ const Preview3D = ({ modelFile }) => {
           <ModelViewer
             ref={viewerRef}
             src={src}
-            alt="Modèle 3D"
+            alt="3D Model"
             camera-controls
             auto-rotate
             disable-tap
@@ -176,11 +171,11 @@ const Preview3D = ({ modelFile }) => {
               onClick={resetCamera}
               className="bg-secondary text-white px-3 py-1 rounded shadow"
             >
-              Réinitialiser la vue
+              Reset view
             </button>
           </div>
           
-          {/* Bouton pour basculer la sidebar - toujours visible */}
+          {/* Button to toggle sidebar - always visible */}
           <button
             onClick={toggleSidebar}
             className={`absolute top-4 right-4 p-2 rounded-full shadow-lg ${
@@ -188,7 +183,7 @@ const Preview3D = ({ modelFile }) => {
                 ? "bg-primary text-secondary border border-secondary" 
                 : "bg-secondary text-white"
             }`}
-            title={showSidebar ? "Masquer les commentaires" : "Afficher les commentaires"}
+            title={showSidebar ? "Hide comments" : "Show comments"}
           >
             <MessageSquare size={20} />
             {comments.length > 0 && !showSidebar && (
@@ -200,22 +195,22 @@ const Preview3D = ({ modelFile }) => {
         </div>
       </main>
 
-      {/* Sidebar commentaires - simplement hidden/visible */}
+      {/* Comments sidebar - simply hidden/visible */}
       <aside className={`w-72 bg-primary border-l p-4 overflow-auto ${!showSidebar && "hidden"}`}>
         <div className="flex justify-between items-center mb-4">
-          <h3 className="text-lg font-semibold">📝 Commentaires</h3>
+          <h3 className="text-lg font-semibold">📝 Comments</h3>
         </div>
 
         {modelFile && (
           <div className="mb-4 p-2 border border-secondary rounded text-secondary">
-            <p className="font-semibold">Fichier chargé:</p>
+            <p className="font-semibold">Loaded file:</p>
             <p>{modelFile.name}</p>
-            <p className="text-xs">{Math.round(modelFile.size / 1024)} Ko</p>
+            <p className="text-xs">{Math.round(modelFile.size / 1024)} KB</p>
           </div>
         )}
 
         {comments.length === 0 ? (
-          <p className="text-secondary italic">Faites un clic droit sur le modèle pour ajouter des commentaires</p>
+          <p className="text-secondary italic">Right-click on the model to add comments</p>
         ) : (
           <ul className="space-y-2">
             {comments.map((c, i) => (
@@ -236,7 +231,7 @@ const Preview3D = ({ modelFile }) => {
                   }}
                   className="mt-1 text-sm text-red-600"
                 >
-                  Supprimer
+                  Delete
                 </button>
               </li>
             ))}

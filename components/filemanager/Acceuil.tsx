@@ -10,7 +10,7 @@ interface AcceuilProps {
 const files = [
   {
     id: "1",
-    name: "Document de cadrage",
+    name: "Scoping document",
     type: "pdf",
     modified: "12/04/2025 14:35",
     sharedWith: [
@@ -23,7 +23,7 @@ const files = [
   },
   {
     id: "2",
-    name: "Document de cadrage",
+    name: "Scoping document",
     type: "doc",
     modified: "12/04/2025 14:35",
     sharedWith: [{ id: "user1", avatar: "/avatar.png" }],
@@ -43,12 +43,14 @@ const files = [
 ];
 
 const Acceuil: React.FC<AcceuilProps> = ({ activePanelsCount = 1 }) => {
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const handleSelectFiles = (selectedIds: string[]) => {
-    console.log("Files selected:", selectedIds);
+    // Handle file selection
   };
 
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const handleToggleStar = (id: string) => {
-    console.log("Toggle star for:", id);
+    // Handle star toggle
   };
 
     // Déterminer la classe de grille en fonction du nombre de panneaux actifs
@@ -96,7 +98,7 @@ const Acceuil: React.FC<AcceuilProps> = ({ activePanelsCount = 1 }) => {
       <div className="w-full flex flex-col">
         <div className="flex w-full items-center space-x-2">
           <Star size={15} />
-          <h1>Favoris</h1>
+          <h1>Favorites</h1>
         </div>
         <div className={`grid ${getFileIconGridClass()} p-4`}>
           <FileIcon
@@ -105,9 +107,9 @@ const Acceuil: React.FC<AcceuilProps> = ({ activePanelsCount = 1 }) => {
             date="12/04/2023"
             size="4.2 MB"
             activePanelsCount={activePanelsCount}
-            onClick={() => console.log("Fichier cliqué")}
-            onPreview={() => console.log("Prévisualiser le fichier")}
-            onShare={() => console.log("Partager le fichier")}
+            onClick={() => {}}
+            onPreview={() => {}}
+            onShare={() => {}}
           />
           <FileIcon
             type="folder"
@@ -115,9 +117,9 @@ const Acceuil: React.FC<AcceuilProps> = ({ activePanelsCount = 1 }) => {
             date="12/04/2023"
             size="4.2 MB"
             activePanelsCount={activePanelsCount}
-            onClick={() => console.log("Fichier cliqué")}
-            onPreview={() => console.log("Prévisualiser le fichier")}
-            onShare={() => console.log("Partager le fichier")}
+            onClick={() => {}}
+            onPreview={() => {}}
+            onShare={() => {}}
           />
           <FileIcon
             type="folder"
@@ -125,9 +127,9 @@ const Acceuil: React.FC<AcceuilProps> = ({ activePanelsCount = 1 }) => {
             date="12/04/2023"
             size="4.2 MB"
             activePanelsCount={activePanelsCount}
-            onClick={() => console.log("Fichier cliqué")}
-            onPreview={() => console.log("Prévisualiser le fichier")}
-            onShare={() => console.log("Partager le fichier")}
+            onClick={() => {}}
+            onPreview={() => {}}
+            onShare={() => {}}
           />
           <FileIcon
             type="folder"
@@ -135,9 +137,9 @@ const Acceuil: React.FC<AcceuilProps> = ({ activePanelsCount = 1 }) => {
             date="12/04/2023"
             size="4.2 MB"
             activePanelsCount={activePanelsCount}
-            onClick={() => console.log("Fichier cliqué")}
-            onPreview={() => console.log("Prévisualiser le fichier")}
-            onShare={() => console.log("Partager le fichier")}
+            onClick={() => {}}
+            onPreview={() => {}}
+            onShare={() => {}}
             className={getFileIconHiddenControlClass()}
           />
           <FileIcon
@@ -146,9 +148,9 @@ const Acceuil: React.FC<AcceuilProps> = ({ activePanelsCount = 1 }) => {
             date="12/04/2023"
             size="4.2 MB"
             activePanelsCount={activePanelsCount}
-            onClick={() => console.log("Fichier cliqué")}
-            onPreview={() => console.log("Prévisualiser le fichier")}
-            onShare={() => console.log("Partager le fichier")}
+            onClick={() => {}}
+            onPreview={() => {}}
+            onShare={() => {}}
             className={getFileIconHiddenClass()}
           />
         </div>
@@ -157,7 +159,7 @@ const Acceuil: React.FC<AcceuilProps> = ({ activePanelsCount = 1 }) => {
       <div className="w-full flex flex-col">
         <div className="flex w-full items-center space-x-2 mb-4">
           <History size={15} />
-          <h1>Récents</h1>
+          <h1>Recent</h1>
         </div>
         <div>
           <RecentFileTable

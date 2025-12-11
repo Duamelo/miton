@@ -14,8 +14,8 @@ const Pagination: React.FC<PaginationProps> = ({
   totalPages,
   onPageChange,
   className = '',
-  prevLabel = 'Précédent',
-  nextLabel = 'Suivant'
+  prevLabel = 'Previous',
+  nextLabel = 'Next'
 }) => {
   const goToPrev = () => {
     if (currentPage > 1) {
@@ -32,7 +32,7 @@ const Pagination: React.FC<PaginationProps> = ({
   return (
     <div className={`flex items-center justify-between w-full bg-primary text-secondary py-2 px-4 ${className}`}>
       <div className="text-sm font-medium">
-        Page {currentPage} sur {totalPages}
+        Page {currentPage} of {totalPages}
       </div>
       <div className="flex items-center space-x-4">
         <button

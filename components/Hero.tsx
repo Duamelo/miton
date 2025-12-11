@@ -54,39 +54,38 @@ export const Hero: React.FC<HeroProps> = ({ onFile3DImport }) => {
     }
   };
 
-  // Traitement du fichier importé
+  // Process imported file
   const onFileSelected = (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = e.target.files;
     if (files && files.length > 0) {
-      console.log("Fichiers importés:", files);
-      // Traitement des fichiers importés
+      // Process imported files
       setImportModalOpen(false);
     }
   };
 
-  // Traitement spécifique pour les fichiers 3D
+  // Specific processing for 3D files
   const on3DFileSelected = (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = e.target.files;
     if (files && files.length > 0 && onFile3DImport) {
-      console.log("Modèle 3D importé:", files[0]);
       onFile3DImport(files[0]);
       setImportModalOpen(false);
     }
   };
 
-  // Gérer la création de fichier
+  // Handle file creation
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const handleFileCreate = (type: string) => {
-    console.log(`Création d'un fichier de type: ${type}`);
+    // Create file of specified type
     setDropdownOpen(false);
     setCreateModalOpen(false);
-    // Logique pour créer un nouveau fichier du type spécifié
+    // Logic to create a new file of the specified type
   };
 
-  // Gérer la création de dossier
+  // Handle folder creation
   const handleFolderCreate = () => {
-    console.log("Création d'un nouveau dossier");
+    // Create new folder
     setCreateModalOpen(false);
-    // Logique pour créer un nouveau dossier
+    // Logic to create a new folder
   };
 
   return (
@@ -95,14 +94,14 @@ export const Hero: React.FC<HeroProps> = ({ onFile3DImport }) => {
       <SearchBar />
       <div className="flex justify-between space-x-4">
         <Button
-          label="Importer"
+          label="Import"
           icon={<Upload size={20} />}
           variant="active"
           className="flex flex-col space-y-2 items-start h-[80px] w-[170px] justify-center p-[20px] hover:bg-secondary-foreground hover:text-secondary"
           onClick={() => setImportModalOpen(true)}
         />
         <Button
-          label="Créer"
+          label="Create"
           icon={<Plus size={20} />}
           className="flex flex-col space-y-2 items-start h-[80px] w-[170px] justify-center p-[20px] hover:bg-secondary-foreground"
           onClick={() => setCreateModalOpen(true)}
@@ -137,27 +136,27 @@ export const Hero: React.FC<HeroProps> = ({ onFile3DImport }) => {
       <Modal
         isOpen={importModalOpen}
         onClose={() => setImportModalOpen(false)}
-        title="Importer"
+        title="Import"
       >
         <div className="flex flex-col space-y-3">
           <button
             onClick={handleFileImport}
             className="flex items-center p-3 rounded-[5px] cursor-pointer bg-secondary text-primary hover:text-secondary hover:bg-secondary-foreground"
           >
-            <FileUp size={18} className="mr-2" /> Importer un fichier
+            <FileUp size={18} className="mr-2" /> Import a file
           </button>
           <button
             onClick={handleFolderImport}
             className="flex items-center p-3 rounded-[5px] cursor-pointer bg-secondary text-primary hover:text-secondary hover:bg-secondary-foreground"
           >
-            <FolderUp size={18} className="mr-2" /> Importer un dossier
+            <FolderUp size={18} className="mr-2" /> Import a folder
           </button>
           {/* Ajoutez cette option pour importer un modèle 3D */}
           <button
             onClick={handle3DModelImport}
             className="flex items-center p-3 rounded-[5px] cursor-pointer bg-secondary text-primary hover:text-secondary hover:bg-secondary-foreground"
           >
-            <FileUp size={18} className="mr-2" /> Importer un modèle 3D (.glb)
+            <FileUp size={18} className="mr-2" /> Import a 3D model (.glb)
           </button>
         </div>
       </Modal>
@@ -166,29 +165,29 @@ export const Hero: React.FC<HeroProps> = ({ onFile3DImport }) => {
       <Modal
         isOpen={createModalOpen}
         onClose={() => setCreateModalOpen(false)}
-        title="Créer"
+        title="Create"
       >
         <div className="flex flex-col space-y-3">
           <DropdownMenu open={dropdownOpen} onOpenChange={setDropdownOpen}>
             <DropdownMenuTrigger asChild>
               <button className="flex items-center p-3 rounded-[5px] cursor-pointer bg-secondary text-primary hover:text-secondary hover:bg-secondary-foreground w-full justify-start">
-                <FilePlus2 size={18} className="mr-2" /> Créer un fichier
+                <FilePlus2 size={18} className="mr-2" /> Create a file
               </button>
             </DropdownMenuTrigger>
             <DropdownMenuContent className="w-56">
               <DropdownMenuItem onClick={() => handleFileCreate("text")}>
-                Document texte
+                Text document
               </DropdownMenuItem>
               <DropdownMenuItem onClick={() => handleFileCreate("spreadsheet")}>
-                Feuille de calcul
+                Spreadsheet
               </DropdownMenuItem>
               <DropdownMenuItem
                 onClick={() => handleFileCreate("presentation")}
               >
-                Présentation
+                Presentation
               </DropdownMenuItem>
               <DropdownMenuItem onClick={() => handleFileCreate("drawing")}>
-                Dessin
+                Drawing
               </DropdownMenuItem>
               <DropdownMenuItem onClick={() => handleFileCreate("pdf")}>
                 PDF
@@ -200,7 +199,7 @@ export const Hero: React.FC<HeroProps> = ({ onFile3DImport }) => {
             onClick={handleFolderCreate}
             className="flex items-center p-3 rounded-[5px] cursor-pointer bg-secondary text-primary hover:text-secondary hover:bg-secondary-foreground"
           >
-            <FolderPlus size={18} className="mr-2" /> Créer un dossier
+            <FolderPlus size={18} className="mr-2" /> Create a folder
           </button>
         </div>
       </Modal>

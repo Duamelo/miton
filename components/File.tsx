@@ -90,7 +90,7 @@ const FileIcon: React.FC<FileIconProps> = ({
             <button 
               onClick={handlePreview}
               className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center text-white hover:bg-white/30 transition"
-              title={type === 'folder' ? "Ouvrir" : "Prévisualiser"}
+              title={type === 'folder' ? "Open" : "Preview"}
             >
               {type === 'folder' ? <Eye size={18} /> : <Eye size={18} />}
             </button>
@@ -98,7 +98,7 @@ const FileIcon: React.FC<FileIconProps> = ({
             <button 
               onClick={handleShare}
               className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center text-white hover:bg-white/30 transition"
-              title="Partager"
+              title="Share"
             >
               <Link2 size={18} />
             </button>

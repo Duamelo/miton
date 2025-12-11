@@ -6,7 +6,6 @@ import { ModeToggle } from "@/components/ModeToggle";
 import {
   FileText,
   Grid,
-  Home,
   LayoutDashboard,
   LogOut,
   Mail,
@@ -126,14 +125,14 @@ const Header: React.FC<HeaderProps> = ({
                 className={`flex items-center mx-2 px-4 py-2 hover:bg-secondary-foreground rounded-[5px] ${pathname === "/users" ? "bg-secondary-foreground mb-2" : ""}`}
               >
                 <Users className="mr-2" size={16} />
-                <span>Utilisateurs</span>
+                <span>Users</span>
               </Link>
               <Link
                 href="/login"
                 className="flex items-center mx-2 px-4 py-2 text-left hover:bg-red-300 text-red-800 rounded-[5px]"
               >
                 <LogOut className="mr-2" size={16} />
-                <span>Déconnexion</span>
+                <span>Logout</span>
               </Link>
             </div>
           )}

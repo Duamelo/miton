@@ -32,8 +32,8 @@ const DashboardLayout = () => {
     if (savedSizes) {
       try {
         setSplitSizes(JSON.parse(savedSizes));
-      } catch (e) {
-        console.error("Erreur lors du chargement des proportions sauvegardées:", e);
+      } catch {
+        // Error loading saved proportions
       }
     }
   }, []);
@@ -60,9 +60,9 @@ const DashboardLayout = () => {
   }, [activePanelsCount]);
 
   const handleModelImport = (file: File) => {
-    console.log("Dashboard a reçu le fichier 3D:", file.name);
+    // 3D file received in dashboard
     setModelFile(file);
-    // Activer automatiquement le panneau 3D quand un fichier est importé
+    // Automatically activate 3D panel when a file is imported
     setShowPreview(true);
   };
 
@@ -136,7 +136,7 @@ const DashboardLayout = () => {
                         <Preview3D modelFile={modelFile} />
                       ) : (
                         <div className="flex items-center justify-center h-full">
-                          <p>Importez un fichier 3D pour voir la prévisualisation</p>
+                          <p>Import a 3D file to see the preview</p>
                         </div>
                       )}
                     </div>
@@ -156,7 +156,7 @@ const DashboardLayout = () => {
                           <Preview3D modelFile={modelFile} />
                         ) : (
                           <div className="flex items-center justify-center h-full">
-                            <p>Importez un fichier 3D pour voir la prévisualisation</p>
+                            <p>Import a 3D file to see the preview</p>
                           </div>
                         )}
                       </>
@@ -180,7 +180,7 @@ const DashboardLayout = () => {
           </div>
         ) : (
           <div className="flex items-center justify-center h-full">
-            <p>Cliquez sur un bouton du header pour afficher un panneau</p>
+            <p>Click on a header button to display a panel</p>
           </div>
         )}
       </div>
